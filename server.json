@@ -3,12 +3,21 @@
   "name": "ai.pulsixhome/home",
   "title": "Pulsix Home",
   "description": "Find home warranties, appliance models, repair history and energy use in homeowner-approved records.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://pulsixhome.ai/docs",
   "remotes": [
     {
       "type": "streamable-http",
       "url": "https://pulsixhome.ai/mcp"
+    }
+  ],
+  "icons": [
+    {
+      "src": "https://pulsixhome.ai/pulsix-home-mark.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
     }
   ]
 }
