@@ -2,6 +2,8 @@
 
 # Pulsix Home MCP
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-zebrix-group-pulsix-home-mcp-b1f162fa/badge.svg)](https://www.tensorblock.co/mcp/servers/github-zebrix-group-pulsix-home-mcp-b1f162fa)
+
 Find a water heater model, the last furnace filter change, or the warranty page that describes parts coverage. Pulsix Home connects a compatible AI assistant to a private record maintained by the homeowner.
 
 This repository contains the official connection guide, logo and tool catalog. The service runs at [Pulsix Home](https://pulsixhome.ai/). No local installation or server source is included.
