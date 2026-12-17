@@ -1,3 +1,5 @@
+<img src="./pulsix-home-mark.svg" width="72" height="72" alt="Pulsix Home">
+
 # Pulsix Home MCP
 
 Find a water heater model, the last furnace filter change, or the warranty page that describes parts coverage. Pulsix Home connects a compatible AI assistant to a private record maintained by the homeowner.
