@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.pulsixhome/home",
+  "title": "Pulsix Home",
+  "description": "Find home warranties, appliance models, repair history and energy use in homeowner-approved records.",
+  "version": "1.0.0",
+  "websiteUrl": "https://pulsixhome.ai/docs",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://pulsixhome.ai/mcp"
+    }
+  ]
+}

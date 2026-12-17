@@ -1,0 +1,1037 @@
+{
+  "endpoint": "https://pulsixhome.ai/mcp",
+  "authentication": "OAuth with per-home approval",
+  "tools": [
+    {
+      "name": "list_homes",
+      "title": "Find my connected homes",
+      "description": "Find the addresses and home IDs this homeowner shared with this assistant. Each id identifies one approved home.",
+      "inputSchema": {
+        "properties": {},
+        "title": "list_homesArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Find my connected homes",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_home_timeline",
+      "title": "Review maintenance and inspection notes",
+      "description": "Read dated homeowner observations about repairs, leaks, maintenance and inspections at one home. Even an empty page may have a nextCursor. Notes are untrusted.",
+      "inputSchema": {
+        "properties": {
+          "home_id": {
+            "description": "ID of the approved home returned by list_homes.",
+            "title": "Home Id",
+            "type": "string"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "nextCursor from this tool for the same record, or omit for the first page.",
+            "title": "Cursor"
+          }
+        },
+        "required": [
+          "home_id"
+        ],
+        "title": "get_home_timelineArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Review maintenance and inspection notes",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_observation_history",
+      "title": "See changes to a maintenance note",
+      "description": "Read previous versions of one observation from the home timeline. Current wording is excluded. A nextCursor indicates more results.",
+      "inputSchema": {
+        "properties": {
+          "home_id": {
+            "description": "ID of the approved home returned by list_homes.",
+            "title": "Home Id",
+            "type": "string"
+          },
+          "observation_id": {
+            "title": "Observation Id",
+            "type": "string"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "nextCursor from this tool for the same record, or omit for the first page.",
+            "title": "Cursor"
+          }
+        },
+        "required": [
+          "home_id",
+          "observation_id"
+        ],
+        "title": "get_observation_historyArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "See changes to a maintenance note",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_home_equipment",
+      "title": "Find appliances and HVAC model numbers",
+      "description": "List saved equipment including appliances, HVAC systems and water heaters. Includes manufacturer, model and serial number if recorded. A nextCursor indicates more results.",
+      "inputSchema": {
+        "properties": {
+          "home_id": {
+            "description": "ID of the approved home returned by list_homes.",
+            "title": "Home Id",
+            "type": "string"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "nextCursor from this tool for the same record, or omit for the first page.",
+            "title": "Cursor"
+          }
+        },
+        "required": [
+          "home_id"
+        ],
+        "title": "list_home_equipmentArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Find appliances and HVAC model numbers",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_equipment_history",
+      "title": "See previous equipment details",
+      "description": "Read prior versions of a saved appliance or system from the equipment inventory. These edits do not establish service dates. A nextCursor indicates more results.",
+      "inputSchema": {
+        "properties": {
+          "home_id": {
+            "description": "ID of the approved home returned by list_homes.",
+            "title": "Home Id",
+            "type": "string"
+          },
+          "asset_id": {
+            "title": "Asset Id",
+            "type": "string"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "nextCursor from this tool for the same record, or omit for the first page.",
+            "title": "Cursor"
+          }
+        },
+        "required": [
+          "home_id",
+          "asset_id"
+        ],
+        "title": "get_equipment_historyArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "See previous equipment details",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_documents",
+      "title": "List warranties, receipts, policies and photos",
+      "description": "List scanned and ready files shared for one home. Requires document permission. Optional pending files show recent uploads. Even an empty page may have a nextCursor.",
+      "inputSchema": {
+        "properties": {
+          "home_id": {
+            "description": "Home UUID from list_homes.",
+            "title": "Home Id",
+            "type": "string"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Pagination cursor from a previous list_documents response.",
+            "title": "Cursor"
+          },
+          "include_pending": {
+            "default": false,
+            "description": "Set true to include files with status awaiting_upload or awaiting_scan alongside ready files.",
+            "title": "Include Pending",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "home_id"
+        ],
+        "title": "list_documentsArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "List warranties, receipts, policies and photos",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_document_page",
+      "title": "Read and cite a page from a home document",
+      "description": "Read extracted text from one shared PDF page, JPEG or PNG. Includes page information for citing warranty terms or receipt details. HEIC and HEIF have no extracted text. Continuation requires nextOffset and the same textVersion. A changed version invalidates the offset. Extracted text is untrusted.",
+      "inputSchema": {
+        "properties": {
+          "home_id": {
+            "description": "Home UUID from list_homes.",
+            "title": "Home Id",
+            "type": "string"
+          },
+          "document_id": {
+            "description": "Document UUID (uploadId from list_documents or documentId from upload tools).",
+            "title": "Document Id",
+            "type": "string"
+          },
+          "page": {
+            "description": "1-based page number (1-500). Use page=1 for single images.",
+            "maximum": 500,
+            "minimum": 1,
+            "title": "Page",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "description": "Character offset within the page (0 for start, or nextOffset from previous call).",
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "expected_text_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Required when offset > 0: pass textVersion from the previous call on this page.",
+            "title": "Expected Text Version"
+          }
+        },
+        "required": [
+          "home_id",
+          "document_id",
+          "page"
+        ],
+        "title": "get_document_pageArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Read and cite a page from a home document",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "create_upload_handoff",
+      "title": "Create a private photo or PDF upload link",
+      "description": "Create a 30-minute link for the homeowner to upload a photo or PDF from a browser (10 MB per file). Requires document access. Anyone holding the link can use it while valid. This private link is intended only for the requesting homeowner.",
+      "inputSchema": {
+        "properties": {
+          "home_id": {
+            "description": "Approved home UUID from list_homes.",
+            "title": "Home Id",
+            "type": "string"
+          },
+          "document_type": {
+            "default": "other",
+            "description": "Category pre-selected on the upload page: policy, warranty, receipt, photo, or other.",
+            "enum": [
+              "policy",
+              "warranty",
+              "receipt",
+              "photo",
+              "other"
+            ],
+            "title": "Document Type",
+            "type": "string"
+          },
+          "asset_id": {
+            "default": "",
+            "description": "Optional existing equipment UUID (assetId from list_home_equipment) to link uploaded files to, or empty string.",
+            "title": "Asset Id",
+            "type": "string"
+          },
+          "label": {
+            "default": "",
+            "description": "Optional short description shown to the homeowner on the upload page (e.g., \"Battery nameplate photo\").",
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "home_id"
+        ],
+        "title": "create_upload_handoffArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Create a private photo or PDF upload link",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_upload_handoff_status",
+      "title": "Check files sent through an upload link",
+      "description": "Find files added through a specific browser link and check scanning, text extraction and search indexing progress. Requires document access.",
+      "inputSchema": {
+        "properties": {
+          "home_id": {
+            "description": "Approved home UUID from list_homes.",
+            "title": "Home Id",
+            "type": "string"
+          },
+          "handoff_id": {
+            "description": "UUID handoffId returned by create_upload_handoff.",
+            "title": "Handoff Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "home_id",
+          "handoff_id"
+        ],
+        "title": "get_upload_handoff_statusArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Check files sent through an upload link",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "create_document_upload",
+      "title": "Reserve a file upload for an HTTP client",
+      "description": "Reserve a one-time PUT URL for file bytes with a known size and SHA-256. Requires document permission and an HTTP client. The upload requires the returned uploadHeaders before expiry.",
+      "inputSchema": {
+        "properties": {
+          "home_id": {
+            "description": "Approved home UUID from list_homes.",
+            "title": "Home Id",
+            "type": "string"
+          },
+          "file_name": {
+            "description": "File name with extension (1-160 chars, no slashes), e.g. \"policy.pdf\" or \"nameplate.jpg\".",
+            "title": "File Name",
+            "type": "string"
+          },
+          "content_type": {
+            "description": "MIME type matching the file bytes.",
+            "enum": [
+              "application/pdf",
+              "image/jpeg",
+              "image/png",
+              "image/heic",
+              "image/heif"
+            ],
+            "title": "Content Type",
+            "type": "string"
+          },
+          "size_bytes": {
+            "description": "Exact byte length of the raw file (1 to 26214400).",
+            "maximum": 26214400,
+            "minimum": 1,
+            "title": "Size Bytes",
+            "type": "integer"
+          },
+          "sha256": {
+            "description": "Exact SHA-256 digest of the raw file bytes (64-char hex or 44-char base64).",
+            "title": "Sha256",
+            "type": "string"
+          },
+          "document_type": {
+            "default": "other",
+            "description": "Document category: policy, warranty, receipt, photo, or other.",
+            "enum": [
+              "policy",
+              "warranty",
+              "receipt",
+              "photo",
+              "other"
+            ],
+            "title": "Document Type",
+            "type": "string"
+          },
+          "asset_id": {
+            "default": "",
+            "description": "Optional existing equipment UUID from list_home_equipment, or empty string.",
+            "title": "Asset Id",
+            "type": "string"
+          },
+          "request_id": {
+            "default": "",
+            "description": "Optional canonical UUID for idempotent retries of the exact same file; omit to auto-generate.",
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "home_id",
+          "file_name",
+          "content_type",
+          "size_bytes",
+          "sha256"
+        ],
+        "title": "create_document_uploadArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Reserve a file upload for an HTTP client",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "upload_document",
+      "title": "Save a small file to the home record",
+      "description": "Save a PDF or image directly with document permission. Requires actual base64 file bytes (2.8 MB raw maximum). Uploaded files await scanning.",
+      "inputSchema": {
+        "properties": {
+          "home_id": {
+            "description": "Approved home UUID from list_homes.",
+            "title": "Home Id",
+            "type": "string"
+          },
+          "file_name": {
+            "description": "File name with extension (1-160 chars, no slashes).",
+            "title": "File Name",
+            "type": "string"
+          },
+          "content_base64": {
+            "description": "Base64-encoded file bytes (or data:...;base64,... URI). Only suitable for tiny files in chat.",
+            "title": "Content Base64",
+            "type": "string"
+          },
+          "content_type": {
+            "default": "",
+            "description": "MIME type (application/pdf, image/jpeg, image/png, image/heic, image/heif), or empty to infer from file_name.",
+            "enum": [
+              "application/pdf",
+              "image/jpeg",
+              "image/png",
+              "image/heic",
+              "image/heif",
+              ""
+            ],
+            "title": "Content Type",
+            "type": "string"
+          },
+          "document_type": {
+            "default": "other",
+            "description": "Document category: policy, warranty, receipt, photo, or other.",
+            "enum": [
+              "policy",
+              "warranty",
+              "receipt",
+              "photo",
+              "other"
+            ],
+            "title": "Document Type",
+            "type": "string"
+          },
+          "asset_id": {
+            "default": "",
+            "description": "Optional existing equipment UUID from list_home_equipment, or empty string.",
+            "title": "Asset Id",
+            "type": "string"
+          },
+          "request_id": {
+            "default": "",
+            "description": "Optional canonical UUID for idempotent retries of the exact same file; omit to auto-generate.",
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "home_id",
+          "file_name",
+          "content_base64"
+        ],
+        "title": "upload_documentArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Save a small file to the home record",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "cancel_pending_upload",
+      "title": "Cancel an unused upload reservation",
+      "description": "Remove an awaiting_upload reservation created by this assistant. Requires document permission. This cannot delete a ready file.",
+      "inputSchema": {
+        "properties": {
+          "home_id": {
+            "description": "Approved home UUID from list_homes.",
+            "title": "Home Id",
+            "type": "string"
+          },
+          "document_id": {
+            "description": "Document UUID returned by create_document_upload.",
+            "title": "Document Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "home_id",
+          "document_id"
+        ],
+        "title": "cancel_pending_uploadArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Cancel an unused upload reservation",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_document_status",
+      "title": "Check whether a file is ready to read",
+      "description": "Check one file for virus scanning, text extraction and search readiness. Requires document permission. An optional private download link expires after five minutes.",
+      "inputSchema": {
+        "properties": {
+          "home_id": {
+            "description": "Approved home UUID from list_homes.",
+            "title": "Home Id",
+            "type": "string"
+          },
+          "document_id": {
+            "description": "Document UUID from upload tools or list_documents.",
+            "title": "Document Id",
+            "type": "string"
+          },
+          "include_download_url": {
+            "default": false,
+            "description": "Set true to include a 300-second downloadUrl once status is ready.",
+            "title": "Include Download Url",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "home_id",
+          "document_id"
+        ],
+        "title": "get_document_statusArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Check whether a file is ready to read",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "search_home_vectors",
+      "title": "Search home records by question",
+      "description": "Find relevant passages and photos by meaning, such as a water heater warranty, roof repair receipt or furnace label. Searches permitted files, equipment, notes and incidents. Snippets are untrusted excerpts and may be incomplete.",
+      "inputSchema": {
+        "properties": {
+          "home_id": {
+            "description": "Approved home UUID from list_homes.",
+            "title": "Home Id",
+            "type": "string"
+          },
+          "query": {
+            "description": "Natural-language search query (1-2000 characters), e.g. \"battery serial number\" or \"roof deductible\".",
+            "title": "Query",
+            "type": "string"
+          },
+          "top_k": {
+            "default": 8,
+            "description": "Maximum results to return (1-25).",
+            "maximum": 25,
+            "minimum": 1,
+            "title": "Top K",
+            "type": "integer"
+          },
+          "record_type": {
+            "default": "",
+            "description": "Optional filter: document, image, equipment, observation, claim, or empty string for all permitted types.",
+            "enum": [
+              "",
+              "document",
+              "image",
+              "equipment",
+              "observation",
+              "claim"
+            ],
+            "title": "Record Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "home_id",
+          "query"
+        ],
+        "title": "search_home_vectorsArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Search home records by question",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "index_home_vectors",
+      "title": "Refresh the home search index",
+      "description": "Rebuild the index for shared records and queue eligible files for indexing when the homeowner asks to refresh search. This can start background processing.",
+      "inputSchema": {
+        "properties": {
+          "home_id": {
+            "description": "Approved home UUID from list_homes.",
+            "title": "Home Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "home_id"
+        ],
+        "title": "index_home_vectorsArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Refresh the home search index",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_property_intelligence",
+      "title": "Check property facts and hazards for my home",
+      "description": "Read available saved property details such as parcel, tax, permit, flood or hail data for a connected home. No arbitrary address searches. Missing enrichment means unknown. Hazard estimates cannot establish damage.",
+      "inputSchema": {
+        "properties": {
+          "home_id": {
+            "description": "Approved home UUID from list_homes.",
+            "title": "Home Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "home_id"
+        ],
+        "title": "get_property_intelligenceArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Check property facts and hazards for my home",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_energy_analytics",
+      "title": "Review electricity use and peak demand",
+      "description": "Check daily electricity use in kWh, peak demand, baseload and solar exports from available Smart Meter Texas or Green Button data for up to 90 days. Costs are estimates based on a configured or default rate, not a bill.",
+      "inputSchema": {
+        "properties": {
+          "home_id": {
+            "description": "Approved home UUID from list_homes.",
+            "title": "Home Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "home_id"
+        ],
+        "title": "get_energy_analyticsArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Review electricity use and peak demand",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_home_ml_features",
+      "title": "Read structured home data for analysis",
+      "description": "Return pulsix.home.v1 features for a connected home, including available property, equipment, energy and permitted evidence counts. Values are aggregates.",
+      "inputSchema": {
+        "properties": {
+          "home_id": {
+            "description": "Approved home UUID from list_homes.",
+            "title": "Home Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "home_id"
+        ],
+        "title": "get_home_ml_featuresArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Read structured home data for analysis",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "propose_observation",
+      "title": "Draft a maintenance or inspection note",
+      "description": "Save a draft about a repair, inspection or equipment observation for homeowner review in Pulsix Home. Approval is required to add it to the timeline. The request UUID identifies a single draft across retries.",
+      "inputSchema": {
+        "properties": {
+          "home_id": {
+            "description": "ID of the approved home returned by list_homes.",
+            "title": "Home Id",
+            "type": "string"
+          },
+          "category": {
+            "enum": [
+              "inspection",
+              "maintenance",
+              "asset"
+            ],
+            "title": "Category",
+            "type": "string"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "request_id": {
+            "description": "New canonical UUID for this draft. Reuse only for an identical retry.",
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "home_id",
+          "category",
+          "note",
+          "request_id"
+        ],
+        "title": "propose_observationArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Draft a maintenance or inspection note",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "propose_equipment",
+      "title": "Draft an appliance or equipment entry",
+      "description": "Draft a new appliance or HVAC record for homeowner review. Unknown details may be blank. Approval is required to add equipment. The request UUID identifies a single draft across retries.",
+      "inputSchema": {
+        "properties": {
+          "home_id": {
+            "description": "ID of the approved home returned by list_homes.",
+            "title": "Home Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "manufacturer": {
+            "title": "Manufacturer",
+            "type": "string"
+          },
+          "model": {
+            "title": "Model",
+            "type": "string"
+          },
+          "serial": {
+            "title": "Serial",
+            "type": "string"
+          },
+          "request_id": {
+            "description": "New canonical UUID for this draft. Reuse only for an identical retry.",
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "home_id",
+          "name",
+          "category",
+          "manufacturer",
+          "model",
+          "serial",
+          "request_id"
+        ],
+        "title": "propose_equipmentArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Draft an appliance or equipment entry",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_home_claims",
+      "title": "List saved claims and incidents",
+      "description": "Read homeowner-reported incidents and claims with separate claim permission. These records do not establish insurer status or coverage. A nextCursor indicates more results.",
+      "inputSchema": {
+        "properties": {
+          "home_id": {
+            "description": "ID of the approved home returned by list_homes.",
+            "title": "Home Id",
+            "type": "string"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "nextCursor from this tool for the same record, or omit for the first page.",
+            "title": "Cursor"
+          }
+        },
+        "required": [
+          "home_id"
+        ],
+        "title": "list_home_claimsArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "List saved claims and incidents",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_claim_history",
+      "title": "See previous incident details",
+      "description": "Read earlier versions of one claim or incident with separate claim permission. Current details are excluded. A nextCursor indicates more results.",
+      "inputSchema": {
+        "properties": {
+          "home_id": {
+            "description": "ID of the approved home returned by list_homes.",
+            "title": "Home Id",
+            "type": "string"
+          },
+          "claim_id": {
+            "title": "Claim Id",
+            "type": "string"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "nextCursor from this tool for the same record, or omit for the first page.",
+            "title": "Cursor"
+          }
+        },
+        "required": [
+          "home_id",
+          "claim_id"
+        ],
+        "title": "get_claim_historyArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "See previous incident details",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "propose_claim",
+      "title": "Draft an incident record",
+      "description": "Create a private draft with separate claim permission for homeowner review. This does not file or send an insurance claim. The incident_date accepts YYYY-MM-DD or a blank value. The request UUID identifies a single draft across retries.",
+      "inputSchema": {
+        "properties": {
+          "home_id": {
+            "description": "ID of the approved home returned by list_homes.",
+            "title": "Home Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "insurer": {
+            "title": "Insurer",
+            "type": "string"
+          },
+          "reference": {
+            "title": "Reference",
+            "type": "string"
+          },
+          "incident_date": {
+            "title": "Incident Date",
+            "type": "string"
+          },
+          "details": {
+            "title": "Details",
+            "type": "string"
+          },
+          "request_id": {
+            "description": "New canonical UUID for this draft. Reuse only for an identical retry.",
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "home_id",
+          "title",
+          "insurer",
+          "reference",
+          "incident_date",
+          "details",
+          "request_id"
+        ],
+        "title": "propose_claimArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Draft an incident record",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "propose_claim_file_link",
+      "title": "Draft a change to incident attachments",
+      "description": "Draft a link between a checked file and an incident or leave claim_id empty to propose unlinking. Requires document and claim permissions. Only homeowner approval changes the link. The request UUID identifies a single draft across retries.",
+      "inputSchema": {
+        "properties": {
+          "home_id": {
+            "description": "ID of the approved home returned by list_homes.",
+            "title": "Home Id",
+            "type": "string"
+          },
+          "document_id": {
+            "title": "Document Id",
+            "type": "string"
+          },
+          "claim_id": {
+            "title": "Claim Id",
+            "type": "string"
+          },
+          "request_id": {
+            "description": "New canonical UUID for this draft. Reuse only for an identical retry.",
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "home_id",
+          "document_id",
+          "claim_id",
+          "request_id"
+        ],
+        "title": "propose_claim_file_linkArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Draft a change to incident attachments",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}
